@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Portfolio | Personal Portfolio Management System</title>
+  <meta name="description" content="Discover professional portfolio, projects, technical skills, education, and credentials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/portfolio.css">
+</head>
+<body class="portfolio-page">
+
+  <!-- Loading State -->
+  <div id="portfolio-loading" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #ffffff;">
+    <div class="spinner" style="width: 48px; height: 48px; border-width: 4px; border-color: #e2e8f0; border-top-color: #2563eb; border-radius: 50%;"></div>
+    <p style="color: #64748b; margin-top: 1.25rem; font-size: 1.05rem; font-weight: 500;">Loading professional portfolio...</p>
+  </div>
+
+  <!-- 404 Not Found State -->
+  <div id="portfolio-not-found" style="display: none; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; background: radial-gradient(circle at 50% 20%, #eff6ff 0%, #ffffff 80%);">
+    <div class="not-found-code">404</div>
+    <h2 style="font-size: 2rem; font-weight: 800; color: #0f172a; margin-top: 0.75rem;">Portfolio Not Found</h2>
+    <p style="color: #64748b; max-width: 480px; margin: 0.75rem auto 2rem auto; font-size: 1rem; line-height: 1.6;">
+      The requested portfolio could not be found or the link may have been updated. Please verify the URL or return to the homepage.
+    </p>
+    <a href="/index.html" class="btn-pf btn-pf-primary" style="text-decoration: none;">Return to Homepage</a>
+  </div>
+
+  <!-- Main Portfolio View -->
+  <div id="portfolio-content" style="display: none; flex-direction: column; min-height: 100vh;">
+
+    <!-- Sticky Top Navigation -->
+    <header class="portfolio-nav">
+      <div class="portfolio-nav-inner">
+        <a href="#hero" class="portfolio-nav-brand">
+          <div class="portfolio-nav-logo-icon">✦</div>
+          <span class="brand-text" id="nav-portfolio-name">Portfolio</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="portfolio-nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="portfolio-nav-actions">
+          <button id="share-portfolio-btn" class="btn-pf btn-pf-outline btn-pf-sm" title="Share Portfolio">
+            <span>🔗</span> Share
+          </button>
+          <button id="portfolio-menu-toggle" class="portfolio-menu-toggle" aria-label="Toggle navigation menu">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="portfolio-mobile-menu" class="portfolio-mobile-menu">
+        <a href="#about"><span>👤</span> About Me</a>
+        <a href="#skills"><span>⚙️</span> Skills & Competencies</a>
+        <a href="#projects"><span>💻</span> Featured Projects</a>
+        <a href="#education"><span>🎓</span> Education & Academics</a>
+        <a href="#achievements"><span>🏆</span> Achievements & Credentials</a>
+        <a href="#contact"><span>✉️</span> Contact & Connect</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="portfolio-hero" id="hero">
+      <div class="portfolio-hero-container">
+        <div class="portfolio-avatar-wrapper">
+          <div class="portfolio-avatar" id="hero-avatar">
+            <span id="avatar-initial">U</span>
+            <img id="avatar-img" src="" alt="Profile Photo" style="display: none;">
+          </div>
+          <div class="avatar-badge-status" title="Available for opportunities"></div>
+        </div>
+
+        <h1 id="hero-name">Full Name</h1>
+        <div class="hero-headline" id="hero-headline">Professional Headline</div>
+        <p class="hero-bio" id="hero-bio">Professional introduction and overview...</p>
+
+        <!-- Location, Phone, Email Meta Chips -->
+        <div class="portfolio-meta-chips" id="hero-chips">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+
+        <!-- Social & Direct Action Links -->
+        <div class="hero-actions" id="hero-social-links">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="portfolio-section" id="about">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">About Me</div>
+          <h2>Professional Background</h2>
+          <p>Career focus, core technical philosophy, and personal narrative</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3><span>👤</span> About Me</h3>
+            <div class="about-text" id="about-full-text">
+              <!-- Dynamically populated via JavaScript -->
+            </div>
+          </div>
+
+          <div class="about-highlights-card">
+            <h4>Key Information</h4>
+            <div class="about-highlights-list" id="about-highlights-list">
+              <!-- Dynamically populated via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="portfolio-section" id="skills">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">Competencies</div>
+          <h2>Skills & Expertise</h2>
+          <p>Proficiencies across technologies, frameworks, and professional practices</p>
+        </div>
+
+        <div class="skills-container">
+          <!-- Technical Skills Card -->
+          <div class="skills-group-card">
+            <div class="skills-group-header">
+              <div class="skills-group-icon">⚙️</div>
+              <h3 class="skills-group-title">Technical Skills</h3>
+            </div>
+            <div class="skill-pills" id="technical-skills-list">
+              <!-- Dynamically populated via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Professional & Soft Skills Card -->
+          <div class="skills-group-card">
+            <div class="skills-group-header">
+              <div class="skills-group-icon" style="background-color: #f0fdfa; color: #0d9488;">🌟</div>
+              <h3 class="skills-group-title">Professional & Soft Skills</h3>
+            </div>
+            <div class="skill-pills" id="professional-skills-list">
+              <!-- Dynamically populated via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="portfolio-section" id="projects">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">Portfolio</div>
+          <h2>Featured Projects</h2>
+          <p>Real-world applications, engineering solutions, and open-source contributions</p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="portfolio-section" id="education">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">Academics</div>
+          <h2>Education & Qualifications</h2>
+          <p>Formal academic background, degrees, and academic milestones</p>
+        </div>
+
+        <div class="timeline" id="education-timeline">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="portfolio-section" id="achievements">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">Recognition</div>
+          <h2>Achievements & Certifications</h2>
+          <p>Professional certifications, competitive honors, and verifiable credentials</p>
+        </div>
+
+        <div class="achievements-grid" id="achievements-grid">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="portfolio-section" id="contact">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">Get in Touch</div>
+          <h2>Contact & Connect</h2>
+          <p>Let's collaborate on impactful engineering projects or explore new roles</p>
+        </div>
+
+        <div class="contact-wrapper">
+          <div class="contact-info-col">
+            <h3>Let's build something remarkable together.</h3>
+            <p>I am always interested in discussing new career opportunities, innovative development ideas, and technical partnerships.</p>
+            <div class="contact-channels" id="contact-channels-list">
+              <!-- Dynamically populated via JavaScript -->
+            </div>
+          </div>
+
+          <div class="contact-cta-box">
+            <h4>Ready to discuss an opportunity?</h4>
+            <p>Reach out directly by email, or explore my professional profiles on GitHub and LinkedIn.</p>
+            <div class="hero-actions" id="contact-cta-buttons" style="width: 100%;">
+              <!-- Dynamically populated via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portfolio-footer">
+      <div class="portfolio-footer-inner">
+        <p>&copy; <span id="current-year">2026</span> <strong id="footer-owner-name">Portfolio Owner</strong>. All rights reserved.</p>
+        <div class="brand-badge">
+          <span>Created with</span>
+          <a href="/index.html">Personal Portfolio Management System</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/ui.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/portfolio.js"></script>
+</body>
+</html>

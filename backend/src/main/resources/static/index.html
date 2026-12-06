@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Portfolio Management System | MCA Minor Project</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .landing-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+    }
+    .landing-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero-section {
+      padding: 5rem 2rem 4rem 2rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(79, 70, 229, 0.1) 0%, rgba(248, 250, 252, 1) 75%);
+    }
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .features-section {
+      padding: 4.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .landing-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-card);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="landing-header">
+    <div class="landing-nav">
+      <a href="index.html" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none;">
+        <div style="width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem;">P</div>
+        <span style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em;">PortfolioHub</span>
+      </a>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <a href="login.html" class="btn btn-secondary btn-sm" id="nav-login-btn">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register Free</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm" id="nav-dashboard-btn" style="display: none;">Dashboard &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>⭐</span> Production-Ready Multi-User Portfolio Platform
+      </div>
+      <h1 class="hero-title">
+        Build, Manage & Share Your <span style="color: var(--primary);">Professional Portfolio</span>
+      </h1>
+      <p class="hero-subtitle">
+        The ultimate platform for students, freshers, and professionals. Showcase your education, skills, projects, and achievements with a personalized, shareable public link.
+      </p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-lg">Create Your Portfolio Now</a>
+        <a href="login.html" class="btn btn-secondary btn-lg">Sign In to Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div style="text-align: center; max-width: 650px; margin: 0 auto;">
+      <h2>Everything You Need in One Platform</h2>
+      <p class="text-muted" style="margin-top: 0.5rem;">Comprehensive tools designed to showcase your unique career journey to recruiters and clients.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <h3>Profile Management</h3>
+        <p class="text-muted" style="margin-top: 0.5rem;">Update your professional bio, avatar, headline, contact info, and social profiles with ease.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>Education Tracking</h3>
+        <p class="text-muted" style="margin-top: 0.5rem;">Log your academic credentials, institutions, degrees, grades, and graduation years.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Skills Showcase</h3>
+        <p class="text-muted" style="margin-top: 0.5rem;">Categorize technical and professional skills with custom proficiency levels from beginner to expert.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💼</div>
+        <h3>Project Portfolio</h3>
+        <p class="text-muted" style="margin-top: 0.5rem;">Showcase your real-world projects with live URLs, GitHub repositories, and tech stack tags.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Achievements & Honors</h3>
+        <p class="text-muted" style="margin-top: 0.5rem;">Highlight certifications, awards, hackathons, and credentials with verifiable certificate links.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>1-Click Public Sharing</h3>
+        <p class="text-muted" style="margin-top: 0.5rem;">Get a unique public portfolio URL (e.g. /portfolio.html?user=yourname) accessible by anyone without login.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <p class="text-muted">&copy; 2026 Personal Portfolio Management System. MCA Minor Project.</p>
+    <p style="font-size: 0.825rem; color: var(--text-light); margin-top: 0.35rem;">Built with Spring Boot, Spring Security, JWT, Hibernate, MySQL & Vanilla JavaScript.</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    if (isAuthenticated()) {
+      document.getElementById('nav-login-btn').style.display = 'none';
+      document.getElementById('nav-register-btn').style.display = 'none';
+      document.getElementById('nav-dashboard-btn').style.display = 'inline-flex';
+    }
+  </script>
+</body>
+</html>

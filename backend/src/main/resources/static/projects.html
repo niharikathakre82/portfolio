@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Projects | Personal Portfolio Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="logo-icon">P</div>
+          <div class="logo-text">PortfolioHub</div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="profile.html" class="nav-item">
+          <span class="nav-icon">👤</span> Profile & Info
+        </a>
+
+        <div class="nav-section-title">Portfolio Modules</div>
+        <a href="education.html" class="nav-item">
+          <span class="nav-icon">🎓</span> Education
+        </a>
+        <a href="skills.html" class="nav-item">
+          <span class="nav-icon">⚡</span> Skills
+        </a>
+        <a href="projects.html" class="nav-item active">
+          <span class="nav-icon">💼</span> Projects
+        </a>
+        <a href="achievements.html" class="nav-item">
+          <span class="nav-icon">🏆</span> Achievements
+        </a>
+
+        <div class="nav-section-title">Public Sharing</div>
+        <a href="#" id="sidebar-view-public-btn" target="_blank" class="nav-item">
+          <span class="nav-icon">🌐</span> View Public Page
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-chip">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="user-info">
+            <div class="name" id="sidebar-user-name">Loading...</div>
+            <div class="email" id="sidebar-user-email">...</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logout()" title="Logout" style="padding: 0.35rem 0.6rem;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle">☰</button>
+          <h2 class="page-heading">Projects Portfolio</h2>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="add-project-btn">
+            <span>+</span> Add Project
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div id="projects-loading" style="text-align: center; padding: 3rem;">
+          <span class="spinner"></span>
+          <p class="text-muted" style="margin-top: 0.75rem;">Loading your projects...</p>
+        </div>
+
+        <div id="projects-empty" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">💼</div>
+          <h3>No Projects Added Yet</h3>
+          <p class="text-muted" style="margin-top: 0.5rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+            Showcase your best academic, personal, or commercial work with live links and GitHub repositories.
+          </p>
+          <button class="btn btn-primary" onclick="openProjectModal()" style="margin-top: 1.25rem;">
+            Add First Project
+          </button>
+        </div>
+
+        <div id="projects-list" class="data-grid" style="display: none;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 id="project-modal-title">Add Project</h3>
+        <button class="modal-close" onclick="closeModal('project-modal')">&times;</button>
+      </div>
+      <form id="project-form">
+        <input type="hidden" id="project-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="project-title">Project Title <span class="required">*</span></label>
+            <input type="text" id="project-title" class="form-control" required placeholder="e.g. Personal Portfolio Management System">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-desc">Description <span class="required">*</span></label>
+            <textarea id="project-desc" class="form-control" rows="3" required placeholder="Describe problem solved, features implemented, and architecture..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-tech">Technologies Used <span class="required">*</span></label>
+            <input type="text" id="project-tech" class="form-control" required placeholder="e.g. Java, Spring Boot, MySQL, JavaScript, HTML5, CSS3">
+            <small class="text-muted" style="font-size: 0.775rem;">Separate technologies with commas</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-image">Project Screenshot / Image (URL or Upload)</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="project-image" class="form-control" placeholder="https://example.com/screenshot.png">
+              <input type="file" id="project-file-input" accept="image/*" style="display: none;">
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('project-file-input').click()">
+                Upload
+              </button>
+            </div>
+            <div id="project-image-preview" style="margin-top: 0.5rem; display: none; height: 120px; overflow: hidden; border-radius: var(--radius-md);">
+              <img id="project-img-elem" src="" alt="Preview" style="height: 100%; object-fit: cover;">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="project-live">Live Demo URL</label>
+              <input type="url" id="project-live" class="form-control" placeholder="https://myproject.demo.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="project-github">GitHub Repository URL</label>
+              <input type="url" id="project-github" class="form-control" placeholder="https://github.com/user/project">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('project-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-project-btn">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

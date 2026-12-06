@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Personal Portfolio Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="logo-icon">P</div>
+          <div class="logo-text">PortfolioHub</div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item active">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="profile.html" class="nav-item">
+          <span class="nav-icon">👤</span> Profile & Info
+        </a>
+
+        <div class="nav-section-title">Portfolio Modules</div>
+        <a href="education.html" class="nav-item">
+          <span class="nav-icon">🎓</span> Education
+        </a>
+        <a href="skills.html" class="nav-item">
+          <span class="nav-icon">⚡</span> Skills
+        </a>
+        <a href="projects.html" class="nav-item">
+          <span class="nav-icon">💼</span> Projects
+        </a>
+        <a href="achievements.html" class="nav-item">
+          <span class="nav-icon">🏆</span> Achievements
+        </a>
+
+        <div class="nav-section-title">Public Sharing</div>
+        <a href="#" id="sidebar-view-public-btn" target="_blank" class="nav-item">
+          <span class="nav-icon">🌐</span> View Public Page
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-chip">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="user-info">
+            <div class="name" id="sidebar-user-name">Loading...</div>
+            <div class="email" id="sidebar-user-email">...</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logout()" title="Logout" style="padding: 0.35rem 0.6rem;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle menu">☰</button>
+          <h2 class="page-heading">Dashboard Overview</h2>
+        </div>
+        <div class="topbar-right">
+          <a href="#" id="topbar-public-link" target="_blank" class="btn btn-outline btn-sm">
+            <span>🌐</span> Public Portfolio
+          </a>
+          <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <!-- Welcome & Public Link Banner -->
+        <div class="portfolio-share-banner">
+          <div>
+            <h2 id="welcome-heading" style="font-size: 1.5rem; margin-bottom: 0.35rem;">Welcome back!</h2>
+            <p class="text-muted" style="font-size: 0.95rem;">Share your live portfolio with recruiters, peers, and clients worldwide.</p>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+            <div class="portfolio-link-box">
+              <span style="color: var(--text-muted);">🔗</span>
+              <input type="text" id="public-link-input" readonly value="Loading portfolio link...">
+            </div>
+            <button class="btn btn-primary" id="copy-link-btn">
+              <span>📋</span> Copy Link
+            </button>
+            <a href="#" id="banner-view-portfolio-btn" target="_blank" class="btn btn-secondary">
+              Preview
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary">📈</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-completion">0%</div>
+              <div class="stat-label">Profile Completion</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon secondary">⚡</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-skills">0</div>
+              <div class="stat-label">Total Skills</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon success">💼</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-projects">0</div>
+              <div class="stat-label">Total Projects</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon warning">🎓</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-education">0</div>
+              <div class="stat-label">Education Records</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon danger">🏆</div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-achievements">0</div>
+              <div class="stat-label">Achievements</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions & Sections -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+          <!-- Quick Management Actions -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+              <a href="profile.html" class="btn btn-secondary" style="justify-content: flex-start;">
+                <span>👤</span> Edit Profile
+              </a>
+              <a href="education.html" class="btn btn-secondary" style="justify-content: flex-start;">
+                <span>🎓</span> Add Education
+              </a>
+              <a href="skills.html" class="btn btn-secondary" style="justify-content: flex-start;">
+                <span>⚡</span> Add Skill
+              </a>
+              <a href="projects.html" class="btn btn-secondary" style="justify-content: flex-start;">
+                <span>💼</span> Add Project
+              </a>
+              <a href="achievements.html" class="btn btn-secondary" style="justify-content: flex-start; grid-column: span 2;">
+                <span>🏆</span> Add Achievement / Certification
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Snapshot Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Profile Snapshot</h3>
+              <a href="profile.html" class="btn btn-sm btn-outline">Update</a>
+            </div>
+            <div style="display: flex; gap: 1.25rem; align-items: center; margin-bottom: 1rem;">
+              <div class="user-avatar" id="snapshot-avatar" style="width: 58px; height: 58px; font-size: 1.4rem;">P</div>
+              <div>
+                <h4 id="snapshot-name" style="margin-bottom: 0.2rem;">User Name</h4>
+                <p id="snapshot-headline" class="text-muted" style="font-size: 0.875rem;">Professional Headline</p>
+                <span class="badge badge-primary" id="snapshot-slug" style="margin-top: 0.35rem;">slug</span>
+              </div>
+            </div>
+            <p id="snapshot-bio" class="text-muted" style="font-size: 0.875rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+              No bio added yet. Tell recruiters about yourself.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

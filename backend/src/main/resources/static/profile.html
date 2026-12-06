@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Profile | Personal Portfolio Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="logo-icon">P</div>
+          <div class="logo-text">PortfolioHub</div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="profile.html" class="nav-item active">
+          <span class="nav-icon">👤</span> Profile & Info
+        </a>
+
+        <div class="nav-section-title">Portfolio Modules</div>
+        <a href="education.html" class="nav-item">
+          <span class="nav-icon">🎓</span> Education
+        </a>
+        <a href="skills.html" class="nav-item">
+          <span class="nav-icon">⚡</span> Skills
+        </a>
+        <a href="projects.html" class="nav-item">
+          <span class="nav-icon">💼</span> Projects
+        </a>
+        <a href="achievements.html" class="nav-item">
+          <span class="nav-icon">🏆</span> Achievements
+        </a>
+
+        <div class="nav-section-title">Public Sharing</div>
+        <a href="#" id="sidebar-view-public-btn" target="_blank" class="nav-item">
+          <span class="nav-icon">🌐</span> View Public Page
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-chip">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="user-info">
+            <div class="name" id="sidebar-user-name">Loading...</div>
+            <div class="email" id="sidebar-user-email">...</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logout()" title="Logout" style="padding: 0.35rem 0.6rem;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle">☰</button>
+          <h2 class="page-heading">Profile & Personal Information</h2>
+        </div>
+        <div class="topbar-right">
+          <a href="#" id="topbar-public-link" target="_blank" class="btn btn-outline btn-sm">
+            <span>🌐</span> Public Portfolio
+          </a>
+          <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <main class="content-body" style="max-width: 900px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Edit Profile Information</h3>
+              <p class="text-muted" style="font-size: 0.875rem;">This information is displayed prominently on your public portfolio page.</p>
+            </div>
+          </div>
+
+          <form id="profile-form" novalidate>
+            <!-- Photo Upload & Preview -->
+            <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+              <div class="user-avatar" id="photo-preview-container" style="width: 90px; height: 90px; font-size: 2.2rem; border: 2px solid var(--border-color);">
+                <span id="photo-fallback">P</span>
+                <img id="photo-img" src="" alt="Profile Photo" style="display: none;">
+              </div>
+              <div>
+                <label class="form-label" style="margin-bottom: 0.25rem;">Profile Photo</label>
+                <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                  <input type="file" id="photo-file-input" accept="image/*" style="display: none;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('photo-file-input').click()">
+                    <span>📷</span> Choose Image
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm text-danger" id="remove-photo-btn" style="display: none;">
+                    Remove
+                  </button>
+                </div>
+                <div class="text-muted" style="font-size: 0.775rem; margin-top: 0.35rem;">
+                  Recommended: Square JPG or PNG, max 5MB.
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="full-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="full-name" class="form-control" required placeholder="e.g. Kapil Chilhate">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="portfolio-slug">Unique Portfolio Slug <span class="required">*</span></label>
+                <input type="text" id="portfolio-slug" class="form-control" required placeholder="e.g. kapil-chilhate">
+                <small class="text-muted" style="font-size: 0.775rem;">Public URL: /portfolio.html?user=<span id="slug-hint">kapil-chilhate</span></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="headline">Professional Headline</label>
+              <input type="text" id="headline" class="form-control" placeholder="e.g. MCA Student | Full-Stack Java Developer | Cloud Enthusiast">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bio">Introduction / About Me</label>
+              <textarea id="bio" class="form-control" rows="4" placeholder="Brief overview of your background, experience, key strengths, and career aspirations..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="location">Location / City</label>
+                <input type="text" id="location" class="form-control" placeholder="e.g. Pune, Maharashtra, India">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="github-url">GitHub Profile URL</label>
+                <input type="url" id="github-url" class="form-control" placeholder="https://github.com/yourusername">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="linkedin-url">LinkedIn Profile URL</label>
+                <input type="url" id="linkedin-url" class="form-control" placeholder="https://linkedin.com/in/yourusername">
+              </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+              <button type="submit" class="btn btn-primary btn-lg" id="save-profile-btn">
+                <span id="save-btn-text">Save Changes</span>
+                <span id="save-btn-spinner" class="spinner" style="display: none;"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

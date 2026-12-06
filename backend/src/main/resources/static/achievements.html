@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Achievements | Personal Portfolio Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="logo-icon">P</div>
+          <div class="logo-text">PortfolioHub</div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="profile.html" class="nav-item">
+          <span class="nav-icon">👤</span> Profile & Info
+        </a>
+
+        <div class="nav-section-title">Portfolio Modules</div>
+        <a href="education.html" class="nav-item">
+          <span class="nav-icon">🎓</span> Education
+        </a>
+        <a href="skills.html" class="nav-item">
+          <span class="nav-icon">⚡</span> Skills
+        </a>
+        <a href="projects.html" class="nav-item">
+          <span class="nav-icon">💼</span> Projects
+        </a>
+        <a href="achievements.html" class="nav-item active">
+          <span class="nav-icon">🏆</span> Achievements
+        </a>
+
+        <div class="nav-section-title">Public Sharing</div>
+        <a href="#" id="sidebar-view-public-btn" target="_blank" class="nav-item">
+          <span class="nav-icon">🌐</span> View Public Page
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-chip">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="user-info">
+            <div class="name" id="sidebar-user-name">Loading...</div>
+            <div class="email" id="sidebar-user-email">...</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logout()" title="Logout" style="padding: 0.35rem 0.6rem;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle">☰</button>
+          <h2 class="page-heading">Achievements & Certifications</h2>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="add-achievement-btn">
+            <span>+</span> Add Achievement
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div id="achievements-loading" style="text-align: center; padding: 3rem;">
+          <span class="spinner"></span>
+          <p class="text-muted" style="margin-top: 0.75rem;">Loading your achievements...</p>
+        </div>
+
+        <div id="achievements-empty" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">🏆</div>
+          <h3>No Achievements Recorded Yet</h3>
+          <p class="text-muted" style="margin-top: 0.5rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+            Add your awards, hackathon prizes, professional certifications, and recognitions.
+          </p>
+          <button class="btn btn-primary" onclick="openAchievementModal()" style="margin-top: 1.25rem;">
+            Add First Achievement
+          </button>
+        </div>
+
+        <div id="achievements-list" class="data-grid" style="display: none;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Achievement Modal -->
+  <div class="modal-overlay" id="achievement-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="achievement-modal-title">Add Achievement / Certification</h3>
+        <button class="modal-close" onclick="closeModal('achievement-modal')">&times;</button>
+      </div>
+      <form id="achievement-form">
+        <input type="hidden" id="achievement-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="achievement-title">Title / Certification Name <span class="required">*</span></label>
+            <input type="text" id="achievement-title" class="form-control" required placeholder="e.g. AWS Certified Cloud Practitioner / 1st Prize Hackathon">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="achievement-org">Issuing Organization / Host</label>
+              <input type="text" id="achievement-org" class="form-control" placeholder="e.g. Amazon Web Services / IEEE">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="achievement-date">Date Received</label>
+              <input type="date" id="achievement-date" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="achievement-desc">Description</label>
+            <textarea id="achievement-desc" class="form-control" rows="3" placeholder="Brief details about what was accomplished or evaluated..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="achievement-cert">Certificate / Verification (URL or Upload)</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="achievement-cert" class="form-control" placeholder="https://cert.provider.com/verify/12345">
+              <input type="file" id="cert-file-input" accept="image/*,.pdf" style="display: none;">
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('cert-file-input').click()">
+                Upload
+              </button>
+            </div>
+            <div id="cert-file-status" style="margin-top: 0.35rem; font-size: 0.8rem; color: var(--success); display: none;"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('achievement-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-achievement-btn">Save Achievement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/achievements.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Personal Portfolio Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 500px;">
+      <a href="index.html" class="auth-brand">
+        <div class="logo-icon">P</div>
+        <div class="logo-text">PortfolioHub</div>
+      </a>
+
+      <div class="auth-header">
+        <h1>Create Your Account</h1>
+        <p>Start your professional portfolio in less than 2 minutes</p>
+      </div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="full-name">Full Name <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">👤</span>
+            <input type="text" id="full-name" class="form-control" placeholder="e.g. Kapil Chilhate" required>
+          </div>
+          <div class="form-error" id="name-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="portfolio-slug">Custom Portfolio URL Slug <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔗</span>
+            <input type="text" id="portfolio-slug" class="form-control" placeholder="e.g. kapil-chilhate" required>
+          </div>
+          <div class="slug-preview" id="slug-preview">
+            Preview: /portfolio.html?user=<strong id="preview-text">your-name</strong>
+          </div>
+          <div class="form-error" id="slug-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <span class="input-icon">✉</span>
+            <input type="email" id="email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+          </div>
+          <div class="form-error" id="email-error"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="password" class="form-control" placeholder="At least 6 chars" required autocomplete="new-password">
+            </div>
+            <div class="form-error" id="password-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirm-password">Confirm Password <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="confirm-password" class="form-control" placeholder="Repeat password" required autocomplete="new-password">
+            </div>
+            <div class="form-error" id="confirm-password-error"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="register-submit-btn" style="margin-top: 1.25rem;">
+          <span id="register-btn-text">Create Account</span>
+          <span id="register-btn-spinner" class="spinner" style="display: none;"></span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already registered? <a href="login.html">Sign In Here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Education | Personal Portfolio Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-brand">
+          <div class="logo-icon">P</div>
+          <div class="logo-text">PortfolioHub</div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="profile.html" class="nav-item">
+          <span class="nav-icon">👤</span> Profile & Info
+        </a>
+
+        <div class="nav-section-title">Portfolio Modules</div>
+        <a href="education.html" class="nav-item active">
+          <span class="nav-icon">🎓</span> Education
+        </a>
+        <a href="skills.html" class="nav-item">
+          <span class="nav-icon">⚡</span> Skills
+        </a>
+        <a href="projects.html" class="nav-item">
+          <span class="nav-icon">💼</span> Projects
+        </a>
+        <a href="achievements.html" class="nav-item">
+          <span class="nav-icon">🏆</span> Achievements
+        </a>
+
+        <div class="nav-section-title">Public Sharing</div>
+        <a href="#" id="sidebar-view-public-btn" target="_blank" class="nav-item">
+          <span class="nav-icon">🌐</span> View Public Page
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-chip">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="user-info">
+            <div class="name" id="sidebar-user-name">Loading...</div>
+            <div class="email" id="sidebar-user-email">...</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="logout()" title="Logout" style="padding: 0.35rem 0.6rem;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle">☰</button>
+          <h2 class="page-heading">Education History</h2>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="add-education-btn">
+            <span>+</span> Add Education
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div id="education-loading" style="text-align: center; padding: 3rem;">
+          <span class="spinner"></span>
+          <p class="text-muted" style="margin-top: 0.75rem;">Loading your education records...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="education-empty" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">🎓</div>
+          <h3>No Education Records Found</h3>
+          <p class="text-muted" style="margin-top: 0.5rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+            Add your degrees, diplomas, high school, or certificates to build a credible academic profile.
+          </p>
+          <button class="btn btn-primary" onclick="openEducationModal()" style="margin-top: 1.25rem;">
+            Add First Education
+          </button>
+        </div>
+
+        <!-- Records List -->
+        <div id="education-list" class="data-grid" style="display: none;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Education Modal (Add / Edit) -->
+  <div class="modal-overlay" id="education-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="education-modal-title">Add Education Record</h3>
+        <button class="modal-close" onclick="closeModal('education-modal')">&times;</button>
+      </div>
+      <form id="education-form">
+        <input type="hidden" id="education-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="institution">Institution / University <span class="required">*</span></label>
+            <input type="text" id="institution" class="form-control" required placeholder="e.g. Pune University / MIT">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="degree">Degree <span class="required">*</span></label>
+              <input type="text" id="degree" class="form-control" required placeholder="e.g. MCA / B.Sc. IT">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="field-of-study">Field of Study <span class="required">*</span></label>
+              <input type="text" id="field-of-study" class="form-control" required placeholder="e.g. Computer Science">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="start-year">Start Year <span class="required">*</span></label>
+              <input type="number" id="start-year" class="form-control" required min="1970" max="2099" placeholder="2024">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="end-year">End Year (or Expected)</label>
+              <input type="number" id="end-year" class="form-control" min="1970" max="2099" placeholder="2026">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="grade">Grade / CGPA / Percentage</label>
+            <input type="text" id="grade" class="form-control" placeholder="e.g. 8.5 CGPA or 82%">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('education-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-education-btn">Save Education</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/education.js"></script>
+</body>
+</html>
