@@ -1,5 +1,5 @@
-# Personal Portfolio Management System (PortfolioHub)
-> **MCA Minor Project - Production-Quality Multi-User Web Application**
+# SkillFolio (Personal Portfolio Management System)
+> **SkillFolio — Build Your Future, Showcase Your Skills.**
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
@@ -10,7 +10,7 @@
 ---
 
 ## 1. Project Introduction
-The **Personal Portfolio Management System** is a full-stack, multi-user web platform designed for students, freshers, and technology professionals to build, manage, customize, and share their professional portfolios.
+**SkillFolio** is a full-stack, multi-user web platform designed for students, freshers, and technology professionals to build, manage, customize, and share their professional portfolios.
 
 Every registered user has an independent dashboard and complete control over their career data. Recruiters, clients, and visitors can access public portfolios through unique, personalized URLs (e.g. `http://localhost:8081/portfolio.html?user=kapil-chilhate`) without logging in.
 
@@ -101,6 +101,8 @@ Personal-Portfolio-Management-System/
 │   ├── projects.html                       # Projects CRUD Management
 │   ├── achievements.html                   # Achievements CRUD Management
 │   ├── portfolio.html                      # Public Portfolio Showcase
+│   ├── assets/
+│   │   └── skillfolio-logo.png             # Official SkillFolio Brand Logo
 │   ├── css/
 │   │   ├── style.css                       # Core UI Design System & Components
 │   │   ├── auth.css                        # Authentication Card Layouts
@@ -193,7 +195,7 @@ Refer to [`docs/10_TESTING_REPORT.md`](file:///d:/Personal-Portfolio-Management-
 ---
 
 ## 8. Author & Academic Credits
-- **Project:** Personal Portfolio Management System
+- **Project:** SkillFolio (Personal Portfolio Management System)
 - **Candidate:** Kapil Chilhate
 - **Program:** Master of Computer Applications (MCA Minor Project)
 - **Year:** 2026

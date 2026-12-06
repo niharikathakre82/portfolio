@@ -1,0 +1,944 @@
+/* ==============================================================================
+   SKILLFOLIO - HOMEPAGE STYLES & RESPONSIVE LAYOUT
+   Modern, Responsive Landing Page with Auto-Hiding Header
+   ============================================================================== */
+
+:root {
+  --sf-header-height: 76px;
+  --sf-brand-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #6d28d9 100%);
+  --sf-surface-tint: linear-gradient(180deg, #f8fafc 0%, #eef2ff 50%, #f8fafc 100%);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.sf-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sf-main {
+  flex: 1;
+  padding-top: var(--sf-header-height);
+}
+
+.sf-main section[id] {
+  scroll-margin-top: calc(var(--sf-header-height) + 12px);
+}
+
+/* -----------------------------------------------------------------------------
+   Auto-Hiding Header & Navigation
+   ----------------------------------------------------------------------------- */
+.sf-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--sf-header-height);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  transform: translateY(0);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.sf-header.header-scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.sf-header.header-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+.sf-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.sf-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+}
+
+.sf-nav-link {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.35rem 0;
+  position: relative;
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.sf-nav-link:hover,
+.sf-nav-link.active {
+  color: var(--primary);
+}
+
+.sf-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sf-brand-gradient);
+  transition: width var(--transition-fast);
+}
+
+.sf-nav-link:hover::after,
+.sf-nav-link.active::after {
+  width: 100%;
+}
+
+.sf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.sf-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sf-mobile-toggle:hover {
+  background: var(--bg-subtle);
+  border-color: var(--text-light);
+}
+
+.sf-mobile-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 1.5rem 1.25rem 1.5rem;
+}
+
+.sf-mobile-drawer.open {
+  display: block;
+}
+
+.sf-mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.sf-mobile-nav-list .sf-nav-link {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.sf-mobile-nav-list .sf-nav-link:hover {
+  background: var(--bg-subtle);
+}
+
+.sf-mobile-nav-list .sf-nav-link::after {
+  display: none;
+}
+
+.sf-mobile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.sf-mobile-actions .btn {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* -----------------------------------------------------------------------------
+   Shared Section Typography & Surfaces
+   ----------------------------------------------------------------------------- */
+.sf-section {
+  padding: 4.75rem 0;
+}
+
+.sf-section-alt {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sf-section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem auto;
+}
+
+.sf-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.sf-section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+.sf-section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* -----------------------------------------------------------------------------
+   Hero Section
+   ----------------------------------------------------------------------------- */
+.sf-hero {
+  padding: 4.5rem 0 4.25rem 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(109, 40, 217, 0.09) 0%, transparent 48%),
+    var(--bg-main);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sf-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.sf-hero-content {
+  min-width: 0;
+}
+
+.sf-hero-title {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+}
+
+.sf-hero-title .sf-gradient-text {
+  background: var(--sf-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sf-hero-description {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+.sf-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.sf-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sf-hero-meta-dot {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Illustrative Student Portfolio Preview Card (CSS-only visual) */
+.sf-hero-visual {
+  min-width: 0;
+}
+
+.sf-preview-window {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.sf-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sf-preview-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sf-preview-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.sf-preview-dots span:nth-child(1) { background: #f87171; }
+.sf-preview-dots span:nth-child(2) { background: #fbbf24; }
+.sf-preview-dots span:nth-child(3) { background: #34d399; }
+
+.sf-preview-url {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sf-preview-body {
+  padding: 1.5rem;
+}
+
+.sf-preview-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.15rem;
+}
+
+.sf-preview-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--sf-brand-gradient);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+}
+
+.sf-preview-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sf-preview-role {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.sf-preview-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.sf-preview-stat {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.65rem;
+  text-align: center;
+}
+
+.sf-preview-stat strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.sf-preview-stat span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.sf-preview-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.sf-preview-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.sf-preview-project {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sf-preview-project-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sf-preview-project-tech {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+}
+
+/* -----------------------------------------------------------------------------
+   About Pillars
+   ----------------------------------------------------------------------------- */
+.sf-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.sf-about-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sf-about-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.sf-about-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* -----------------------------------------------------------------------------
+   Features Grid
+   ----------------------------------------------------------------------------- */
+.sf-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.sf-feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sf-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-focus);
+}
+
+.sf-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.sf-feature-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.sf-feature-card p {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* -----------------------------------------------------------------------------
+   How It Works (4 Steps)
+   ----------------------------------------------------------------------------- */
+.sf-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.sf-step-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  position: relative;
+}
+
+.sf-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--sf-brand-gradient);
+  color: var(--text-inverse);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.sf-step-card h3 {
+  font-size: 1.075rem;
+  margin-bottom: 0.45rem;
+}
+
+.sf-step-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* -----------------------------------------------------------------------------
+   Role-Based Informational Cards
+   ----------------------------------------------------------------------------- */
+.sf-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.sf-role-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.sf-role-card.sf-role-featured {
+  border-color: rgba(var(--primary-rgb), 0.35);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+}
+
+.sf-role-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.85rem;
+}
+
+.sf-role-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.sf-role-desc {
+  color: var(--text-muted);
+  font-size: 0.925rem;
+  margin-bottom: 1rem;
+}
+
+.sf-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.sf-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.sf-check-list li::before {
+  content: "✓";
+  color: var(--primary);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------------------------
+   Portfolio Showcase (Illustrative Examples)
+   ----------------------------------------------------------------------------- */
+.sf-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.sf-sample-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sf-sample-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sf-sample-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+}
+
+.sf-showcase-cta {
+  text-align: center;
+  background: var(--primary-light);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+}
+
+.sf-showcase-cta p {
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0.45rem auto 1.25rem auto;
+}
+
+/* -----------------------------------------------------------------------------
+   Static Informational Contact Section
+   ----------------------------------------------------------------------------- */
+.sf-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.sf-contact-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.sf-contact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sf-contact-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.sf-contact-card p {
+  font-size: 0.885rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.sf-contact-card-wide {
+  grid-column: span 2;
+}
+
+/* -----------------------------------------------------------------------------
+   Footer
+   ----------------------------------------------------------------------------- */
+.sf-footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  padding: 3.5rem 0 2rem 0;
+  margin-top: auto;
+}
+
+.sf-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.9fr;
+  gap: 2.75rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sf-footer-brand-desc {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  max-width: 390px;
+  margin-top: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.sf-footer-tagline {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.sf-footer .brand-logo-footer {
+  margin: 0;
+}
+
+.sf-footer-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  margin-bottom: 0.9rem;
+}
+
+.sf-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sf-footer-links a {
+  color: var(--text-muted);
+  font-size: 0.925rem;
+}
+
+.sf-footer-links a:hover {
+  color: var(--primary);
+}
+
+.sf-footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* -----------------------------------------------------------------------------
+   Accessibility: Reduced Motion
+   ----------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sf-header,
+  .sf-feature-card,
+  .sf-nav-link::after {
+    transition: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Responsive Breakpoints (1024px, 960px, 768px, 640px, 425px, 375px, 320px)
+   ----------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .sf-nav-links {
+    gap: 1.15rem;
+  }
+
+  .sf-hero-grid {
+    gap: 2rem;
+  }
+
+  .sf-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sf-nav-links,
+  .sf-header-actions {
+    display: none;
+  }
+
+  .sf-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .sf-hero-grid,
+  .sf-about-grid,
+  .sf-features-grid,
+  .sf-roles-grid,
+  .sf-showcase-grid,
+  .sf-contact-grid,
+  .sf-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --sf-header-height: 68px;
+  }
+
+  .sf-container {
+    padding: 0 1rem;
+  }
+
+  .sf-section {
+    padding: 3.25rem 0;
+  }
+
+  .sf-hero {
+    padding: 2.75rem 0 3rem 0;
+  }
+
+  .sf-section-title {
+    font-size: 1.6rem;
+  }
+
+  .sf-hero-description {
+    font-size: 1rem;
+  }
+
+  .sf-features-grid,
+  .sf-steps-grid,
+  .sf-contact-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-contact-card-wide {
+    grid-column: span 1;
+  }
+
+  .sf-preview-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sf-footer-bottom {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 425px) {
+  .sf-hero-cta {
+    flex-direction: column;
+  }
+
+  .sf-hero-cta .btn {
+    width: 100%;
+  }
+
+  .sf-preview-body {
+    padding: 1.1rem;
+  }
+
+  .sf-preview-project {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 375px) {
+  .sf-preview-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

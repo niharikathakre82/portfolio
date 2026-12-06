@@ -88,7 +88,7 @@ function setupShareButton() {
       const ownerName = heroName ? heroName.innerText : 'Professional';
       const shareData = {
         title: `${ownerName} | Professional Portfolio`,
-        text: `Explore ${ownerName}'s verified skills, projects, and professional credentials on PortfolioHub:`,
+        text: `Explore ${ownerName}'s verified skills, projects, and professional credentials on SkillFolio:`,
         url: window.location.href
       };
 
@@ -169,7 +169,7 @@ async function loadPublicPortfolio(slug) {
     const achievements = data.achievements || [];
 
     // Document Title
-    document.title = `${profile.fullName || 'Professional'} | Professional Portfolio`;
+    document.title = `${profile.fullName || 'Professional'} | SkillFolio`;
 
     // 1. Navigation Brand
     const navName = document.getElementById('nav-portfolio-name');
@@ -177,10 +177,10 @@ async function loadPublicPortfolio(slug) {
       navName.innerText = profile.fullName || 'Portfolio';
     }
 
-    // 2. Hero Section
-    renderHero(profile);
+    // 2. Profile Header Card
+    renderHero(profile, education);
 
-    // 3. About Section
+    // 3. About & Contact/Academic Details Section
     renderAbout(profile, { skills, projects, education, achievements });
 
     // 4. Skills Section
@@ -210,56 +210,85 @@ async function loadPublicPortfolio(slug) {
 }
 
 /**
- * Render Hero Section
+ * Render Profile Header Card
  */
-function renderHero(profile) {
+function renderHero(profile, educationList = []) {
   const avatarImg = document.getElementById('avatar-img');
   const avatarInitial = document.getElementById('avatar-initial');
   const heroName = document.getElementById('hero-name');
   const heroHeadline = document.getElementById('hero-headline');
-  const heroBio = document.getElementById('hero-bio');
+  const heroCollege = document.getElementById('hero-college');
   const heroChips = document.getElementById('hero-chips');
   const heroSocial = document.getElementById('hero-social-links');
+  const statusRow = document.getElementById('hero-status-badges');
+
+  const latestEducation = Array.isArray(educationList) && educationList.length > 0 ? educationList[0] : null;
 
   if (heroName) heroName.innerText = profile.fullName || 'Professional';
+
+  const qualificationText = latestEducation
+    ? [latestEducation.degree, latestEducation.fieldOfStudy].filter(Boolean).join(' in ')
+    : '';
+
   if (heroHeadline) {
-    heroHeadline.innerText = profile.headline || 'Software Engineering Professional';
-    heroHeadline.style.display = 'block';
-  }
-  if (heroBio) {
-    heroBio.innerText = profile.bio || 'Welcome to my professional portfolio showcasing my verified engineering capabilities, academic milestones, and featured projects.';
-    heroBio.style.display = 'block';
+    const headlineText = (profile.headline && profile.headline.trim()) || qualificationText;
+    if (headlineText) {
+      heroHeadline.innerText = headlineText;
+      heroHeadline.style.display = 'block';
+    } else {
+      heroHeadline.style.display = 'none';
+    }
   }
 
-  // Profile Image or Initial
-  if (profile.profilePhoto) {
+  if (heroCollege) {
+    if (latestEducation && latestEducation.institution) {
+      heroCollege.innerHTML = `<span>🎓</span> ${escapeHtml(latestEducation.institution)}`;
+      heroCollege.style.display = 'flex';
+    } else {
+      heroCollege.style.display = 'none';
+    }
+  }
+
+  if (statusRow) {
+    let statusHtml = `<span class="profile-status-pill">Public Portfolio</span>`;
+    if (profile.location && profile.location.trim()) {
+      statusHtml += `<span class="portfolio-meta-chip" style="padding: 0.25rem 0.7rem; font-size: 0.78rem;"><span class="chip-icon">📍</span> ${escapeHtml(profile.location)}</span>`;
+    }
+    statusRow.innerHTML = statusHtml;
+  }
+
+  // Profile Image or Initial (never leave empty src="")
+  if (profile.profilePhoto && profile.profilePhoto.trim()) {
     avatarImg.src = profile.profilePhoto;
     avatarImg.style.display = 'block';
     avatarInitial.style.display = 'none';
     avatarImg.onerror = () => {
+      avatarImg.removeAttribute('src');
       avatarImg.style.display = 'none';
       avatarInitial.innerText = profile.fullName ? profile.fullName.charAt(0).toUpperCase() : 'U';
       avatarInitial.style.display = 'inline-block';
     };
   } else {
+    avatarImg.removeAttribute('src');
     avatarInitial.innerText = profile.fullName ? profile.fullName.charAt(0).toUpperCase() : 'U';
     avatarImg.style.display = 'none';
     avatarInitial.style.display = 'inline-block';
   }
 
-  // Meta Chips (Location, Email, Phone)
+  // Meta Chips (Email, Phone, Qualification if not already in headline)
   if (heroChips) {
     let chipsHtml = '';
-    if (profile.location) {
-      chipsHtml += `<div class="portfolio-meta-chip"><span class="chip-icon">📍</span> ${escapeHtml(profile.location)}</div>`;
-    }
     if (profile.email) {
       chipsHtml += `<div class="portfolio-meta-chip"><span class="chip-icon">✉️</span> ${escapeHtml(profile.email)}</div>`;
     }
     if (profile.phone) {
       chipsHtml += `<div class="portfolio-meta-chip"><span class="chip-icon">📞</span> ${escapeHtml(profile.phone)}</div>`;
     }
+    if (qualificationText && profile.headline && profile.headline.trim() !== qualificationText) {
+      chipsHtml += `<div class="portfolio-meta-chip"><span class="chip-icon">📘</span> ${escapeHtml(qualificationText)}</div>`;
+    }
     heroChips.innerHTML = chipsHtml;
+    heroChips.style.display = chipsHtml ? 'flex' : 'none';
   }
 
   // Social and Action Buttons
@@ -282,50 +311,121 @@ function renderHero(profile) {
     if (profile.email) {
       actionsHtml += `
         <a href="mailto:${escapeHtml(profile.email)}" class="btn-pf btn-pf-outline">
-          <span>✉️</span> Get in Touch
+          <span>✉️</span> Contact via Email
         </a>
       `;
     }
     heroSocial.innerHTML = actionsHtml;
+    heroSocial.style.display = actionsHtml ? 'flex' : 'none';
   }
 }
 
 /**
- * Render About Section & Highlights
+ * Render About Me Section (Below Profile Header) & Contact/Academic Details Card
  */
 function renderAbout(profile, stats) {
+  const aboutSection = document.getElementById('about');
   const aboutFullText = document.getElementById('about-full-text');
-  const highlightsList = document.getElementById('about-highlights-list');
+  const detailsContainer = document.getElementById('about-highlights-list');
 
-  if (aboutFullText) {
-    if (profile.bio && profile.bio.trim().length > 0) {
-      // Split paragraphs by newline
-      const paragraphs = profile.bio.split('\n').filter(p => p.trim().length > 0);
+  const hasBio = Boolean(profile.bio && profile.bio.trim().length > 0);
+
+  if (aboutFullText && aboutSection) {
+    if (hasBio) {
+      const paragraphs = profile.bio.split(/\r?\n/).filter(p => p.trim().length > 0);
       aboutFullText.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      aboutSection.style.display = 'block';
     } else {
-      aboutFullText.innerHTML = `<p>${escapeHtml(profile.fullName || 'This candidate')} is a dedicated professional with a strong foundation in modern software engineering, proactive problem solving, and building scalable systems.</p>`;
+      aboutFullText.innerHTML = '';
+      aboutSection.style.display = 'none';
     }
   }
 
-  if (highlightsList) {
-    const highlights = [
-      { icon: '📍', label: 'Location', val: profile.location || 'Remote / Worldwide' },
-      { icon: '💼', label: 'Current Role', val: profile.headline || 'Software Engineering Professional' },
-      { icon: '💻', label: 'Featured Projects', val: `${stats.projects.length} Published` },
-      { icon: '⚙️', label: 'Core Competencies', val: `${stats.skills.length} Documented` },
-      { icon: '🎓', label: 'Education', val: `${stats.education.length} Qualification(s)` },
-      { icon: '🏆', label: 'Credentials & Honors', val: `${stats.achievements.length} Verifiable` }
-    ];
+  if (detailsContainer) {
+    const latestEdu = stats.education && stats.education.length > 0 ? stats.education[0] : null;
+    const details = [];
 
-    highlightsList.innerHTML = highlights.map(h => `
-      <div class="highlight-item">
-        <div class="highlight-icon">${h.icon}</div>
-        <div class="highlight-content">
-          <h5>${escapeHtml(h.label)}</h5>
-          <p>${escapeHtml(h.val)}</p>
+    if (profile.email) {
+      details.push({
+        icon: '✉️',
+        label: 'Email Address',
+        val: profile.email,
+        href: `mailto:${profile.email}`
+      });
+    }
+
+    if (profile.phone) {
+      details.push({
+        icon: '📞',
+        label: 'Phone Number',
+        val: profile.phone,
+        href: `tel:${profile.phone}`
+      });
+    }
+
+    if (profile.location) {
+      details.push({
+        icon: '📍',
+        label: 'Location',
+        val: profile.location
+      });
+    }
+
+    if (latestEdu && latestEdu.institution) {
+      details.push({
+        icon: '🏛️',
+        label: 'College / University',
+        val: latestEdu.institution
+      });
+    }
+
+    if (latestEdu && (latestEdu.degree || latestEdu.fieldOfStudy)) {
+      const courseStr = [latestEdu.degree, latestEdu.fieldOfStudy].filter(Boolean).join(' — ');
+      details.push({
+        icon: '🎓',
+        label: 'Course / Qualification',
+        val: courseStr
+      });
+    }
+
+    if (latestEdu && (latestEdu.startYear || latestEdu.grade)) {
+      const years = latestEdu.startYear ? `${latestEdu.startYear} – ${latestEdu.endYear || 'Present'}` : '';
+      const academicMeta = [years, latestEdu.grade ? `Grade: ${latestEdu.grade}` : ''].filter(Boolean).join(' · ');
+      details.push({
+        icon: '📅',
+        label: 'Academic Period & Grade',
+        val: academicMeta
+      });
+    }
+
+    if (profile.portfolioSlug) {
+      details.push({
+        icon: '🔗',
+        label: 'Portfolio Slug',
+        val: `/portfolio/${profile.portfolioSlug}`
+      });
+    }
+
+    details.push({
+      icon: '📊',
+      label: 'Portfolio Summary',
+      val: `${stats.skills.length} Skills · ${stats.projects.length} Projects · ${stats.achievements.length} Honors`
+    });
+
+    detailsContainer.innerHTML = details.map(d => {
+      const valueMarkup = d.href
+        ? `<a href="${escapeHtml(d.href)}">${escapeHtml(d.val)}</a>`
+        : `<p>${escapeHtml(d.val)}</p>`;
+      return `
+        <div class="highlight-item">
+          <div class="highlight-icon">${d.icon}</div>
+          <div class="highlight-content">
+            <h5>${escapeHtml(d.label)}</h5>
+            ${valueMarkup}
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 }
 

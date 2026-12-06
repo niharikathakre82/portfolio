@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Professional Portfolio | Personal Portfolio Management System</title>
-  <meta name="description" content="Discover professional portfolio, projects, technical skills, education, and credentials.">
+  <title>Professional Portfolio | SkillFolio</title>
+  <meta name="description" content="SkillFolio — Build Your Future, Showcase Your Skills. Discover verified portfolio, projects, technical skills, education, and credentials.">
+  <link rel="icon" type="image/png" href="/assets/skillfolio-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -51,6 +52,9 @@
         </nav>
 
         <div class="portfolio-nav-actions">
+          <a href="/index.html" class="portfolio-brand-pill" title="SkillFolio — Showcase • Learn • Grow">
+            <img src="/assets/skillfolio-logo.png" alt="SkillFolio" class="brand-logo brand-logo-header-pill">
+          </a>
           <button id="share-portfolio-btn" class="btn-pf btn-pf-outline btn-pf-sm" title="Share Portfolio">
             <span>🔗</span> Share
           </button>
@@ -71,53 +75,64 @@
       </nav>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Profile Header Card Section -->
     <section class="portfolio-hero" id="hero">
-      <div class="portfolio-hero-container">
-        <div class="portfolio-avatar-wrapper">
-          <div class="portfolio-avatar" id="hero-avatar">
-            <span id="avatar-initial">U</span>
-            <img id="avatar-img" src="" alt="Profile Photo" style="display: none;">
-          </div>
-          <div class="avatar-badge-status" title="Available for opportunities"></div>
-        </div>
-
-        <h1 id="hero-name">Full Name</h1>
-        <div class="hero-headline" id="hero-headline">Professional Headline</div>
-        <p class="hero-bio" id="hero-bio">Professional introduction and overview...</p>
-
-        <!-- Location, Phone, Email Meta Chips -->
-        <div class="portfolio-meta-chips" id="hero-chips">
-          <!-- Dynamically populated via JavaScript -->
-        </div>
-
-        <!-- Social & Direct Action Links -->
-        <div class="hero-actions" id="hero-social-links">
-          <!-- Dynamically populated via JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="portfolio-section" id="about">
       <div class="portfolio-container">
-        <div class="section-header">
-          <div class="section-badge">About Me</div>
-          <h2>Professional Background</h2>
-          <p>Career focus, core technical philosophy, and personal narrative</p>
-        </div>
+        <div class="profile-header-card">
+          <div class="profile-header">
+            <div class="profile-avatar" id="hero-avatar-box">
+              <div class="portfolio-avatar-wrapper">
+                <div class="portfolio-avatar" id="hero-avatar">
+                  <span id="avatar-initial">U</span>
+                  <img id="avatar-img" alt="Profile Photo" style="display: none;">
+                </div>
+                <div class="avatar-badge-status" title="Public Portfolio Active"></div>
+              </div>
+            </div>
 
-        <div class="about-grid">
-          <div class="about-card">
-            <h3><span>👤</span> About Me</h3>
+            <div class="profile-identity">
+              <div class="profile-status-row" id="hero-status-badges">
+                <span class="profile-status-pill">Public Portfolio</span>
+              </div>
+              <h1 id="hero-name">Full Name</h1>
+              <div class="hero-headline" id="hero-headline">Professional Headline</div>
+              <div class="hero-college" id="hero-college" style="display: none;"></div>
+
+              <!-- Email, Phone, Qualification Meta Chips -->
+              <div class="portfolio-meta-chips" id="hero-chips">
+                <!-- Dynamically populated via JavaScript -->
+              </div>
+
+              <!-- Social & Direct Action Links -->
+              <div class="hero-actions" id="hero-social-links">
+                <!-- Dynamically populated via JavaScript -->
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section" id="about" style="display: none;">
+            <h3 class="about-section-heading"><span>👤</span> About Me</h3>
             <div class="about-text" id="about-full-text">
               <!-- Dynamically populated via JavaScript -->
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="about-highlights-card">
-            <h4>Key Information</h4>
-            <div class="about-highlights-list" id="about-highlights-list">
+    <!-- Contact & Academic Details Section -->
+    <section class="portfolio-section" id="academic-details">
+      <div class="portfolio-container">
+        <div class="section-header">
+          <div class="section-badge">Profile Overview</div>
+          <h2>Contact &amp; Academic Details</h2>
+          <p>Contact information, institutional details, and portfolio summary</p>
+        </div>
+
+        <div class="about-grid single-card" id="about-grid">
+          <div class="about-highlights-card" id="contact-academic-card">
+            <h4><span>📋</span> Contact &amp; Academic Details</h4>
+            <div class="details-grid" id="about-highlights-list">
               <!-- Dynamically populated via JavaScript -->
             </div>
           </div>
@@ -240,7 +255,9 @@
         <p>&copy; <span id="current-year">2026</span> <strong id="footer-owner-name">Portfolio Owner</strong>. All rights reserved.</p>
         <div class="brand-badge">
           <span>Created with</span>
-          <a href="/index.html">Personal Portfolio Management System</a>
+          <a href="/index.html" title="SkillFolio — Showcase • Learn • Grow">
+            <img src="/assets/skillfolio-logo.png" alt="SkillFolio" class="brand-logo brand-logo-badge">
+          </a>
         </div>
       </div>
     </footer>

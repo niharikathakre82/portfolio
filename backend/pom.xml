@@ -14,8 +14,8 @@
     <groupId>com.portfolio</groupId>
     <artifactId>portfolio-management-system</artifactId>
     <version>1.0.0</version>
-    <name>Personal Portfolio Management System</name>
-    <description>MCA Minor Project - Personal Portfolio Management System</description>
+    <name>SkillFolio</name>
+    <description>SkillFolio — Build Your Future, Showcase Your Skills</description>
 
     <properties>
         <java.version>21</java.version>

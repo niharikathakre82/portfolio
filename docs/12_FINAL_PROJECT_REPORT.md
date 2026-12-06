@@ -9,7 +9,7 @@
 ---
 
 ### ABSTRACT
-The **Personal Portfolio Management System** (PortfolioHub) is a comprehensive, production-grade web platform developed to empower computer application students, job seekers, and technology professionals to design, manage, and share personalized digital portfolios. The system addresses the limitations of conventional static curriculum vitae by providing real-time data persistence, interactive project showcases with live demonstrations, categorized skill matrices, verifiable certification credentials, and unique shareable URLs.
+**SkillFolio** (Personal Portfolio Management System) is a comprehensive, production-grade web platform developed to empower computer application students, job seekers, and technology professionals to design, manage, and share personalized digital portfolios. The system addresses the limitations of conventional static curriculum vitae by providing real-time data persistence, interactive project showcases with live demonstrations, categorized skill matrices, verifiable certification credentials, and unique shareable URLs.
 
 Engineered using modern Java 21, Spring Boot, Spring Security, Hibernate ORM, and MySQL, the backend delivers high-performance RESTful APIs secured through JSON Web Tokens (JWT) and BCrypt encryption. The user interface is developed strictly using HTML5, CSS3, and modern Vanilla JavaScript, achieving rapid load times without heavy external libraries. Complete server-side tenancy isolation guarantees that each registered candidate maintains exclusive control over their academic and career records while allowing recruiters to view public portfolios without friction.
 

@@ -1,12 +1,12 @@
-# PortfolioHub – Naye Windows Computer par Setup aur Chalane ki Guide
+# SkillFolio – Naye Windows Computer par Setup aur Chalane ki Guide
 
-Yeh guide **Personal Portfolio Management System (PortfolioHub)** ko kisi naye Windows 10/11 computer par aasani se setup aur run karne ke liye banayi gayi hai.
+Yeh guide **SkillFolio (Personal Portfolio Management System)** ko kisi naye Windows 10/11 computer par aasani se setup aur run karne ke liye banayi gayi hai.
 
 ---
 
 ## 1. Project Introduction
 
-**PortfolioHub** ek full-stack, multi-user web application hai jisme students, freshers aur working professionals apna professional portfolio bana sakte hain, manage kar sakte hain, aur ek unique public URL ke zariye recruiters ke saath share kar sakte hain.
+**SkillFolio** ek full-stack, multi-user web application hai jisme students, freshers aur working professionals apna professional portfolio bana sakte hain, manage kar sakte hain, aur ek unique public URL ke zariye recruiters ke saath share kar sakte hain.
 
 - **Backend:** Java 21 + Spring Boot 3.2.5 + Spring Security (JWT) + Spring Data JPA
 - **Frontend:** Pure HTML5, CSS3 aur Vanilla JavaScript (Spring Boot hi frontend ko port `8081` par serve karta hai)

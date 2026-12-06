@@ -3,7 +3,7 @@
 
 **Program:** Master of Computer Applications (MCA)  
 **Project Category:** MCA Minor Project  
-**Project Title:** Personal Portfolio Management System (PortfolioHub)  
+**Project Title:** SkillFolio (Personal Portfolio Management System)  
 **Academic Year:** 2026  
 
 ---

@@ -79,7 +79,7 @@ public class AuthService {
         profile.setUser(savedUser);
         profile.setFullName(request.getFullName().trim());
         profile.setPortfolioSlug(slug);
-        profile.setHeadline("Software Developer | PortfolioHub Member");
+        profile.setHeadline("Software Developer | SkillFolio Member");
         profileRepository.save(profile);
 
         // Generate Token
