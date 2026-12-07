@@ -384,7 +384,8 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   z-index: 9000;
-  padding: 1rem;
+  padding: 16px;
+  overflow: hidden;
 }
 
 .modal-overlay.active {
@@ -399,21 +400,34 @@ textarea.form-control {
   box-shadow: var(--shadow-xl);
   overflow: hidden;
   animation: modalScale 0.25s ease-out;
-  max-height: 90vh;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   display: flex;
   flex-direction: column;
 }
 
+.modal-box > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .modal-header {
-  padding: 1.25rem 1.5rem;
+  flex: 0 0 auto;
+  padding: 1.15rem 1.5rem;
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg-card);
 }
 
 .modal-header h3 {
   font-size: 1.2rem;
+  margin: 0;
 }
 
 .modal-close {
@@ -423,6 +437,8 @@ textarea.form-control {
   cursor: pointer;
   color: var(--text-muted);
   line-height: 1;
+  padding: 0.2rem 0.35rem;
+  flex-shrink: 0;
 }
 
 .modal-close:hover {
@@ -430,17 +446,72 @@ textarea.form-control {
 }
 
 .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 1.5rem;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-light) transparent;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-light);
+}
+
+.modal-body .form-control {
+  min-width: 0;
 }
 
 .modal-footer {
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--border-color);
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.75rem;
-  background-color: var(--bg-subtle);
+  background-color: var(--bg-card);
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-box {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .modal-header {
+    padding: 1rem 1.15rem;
+  }
+
+  .modal-body {
+    padding: 1.15rem;
+  }
+
+  .modal-footer {
+    padding: 0.875rem 1.15rem;
+  }
 }
 
 @keyframes modalScale {
