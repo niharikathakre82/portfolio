@@ -497,6 +497,7 @@ textarea.form-control {
   }
 
   .modal-box {
+    max-width: calc(100vw - 24px) !important;
     max-height: calc(100vh - 24px);
     max-height: calc(100dvh - 24px);
   }
@@ -507,6 +508,10 @@ textarea.form-control {
 
   .modal-body {
     padding: 1.15rem;
+  }
+
+  .modal-body .form-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .modal-footer {
